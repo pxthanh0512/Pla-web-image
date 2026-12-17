@@ -1,0 +1,26 @@
+/* PLATINUM - CSS dung chung cho cac trang noi dung lam lai bang HTML (Gioi thieu, San pham, Dich vu).
+   Theme chi tai file nay qua 1 dong <link> trong theme.liquid. Moi chinh sua sau nay chi sua file nay tren GitHub.
+   Font: Anton, Space Grotesk (thay Neue Machina), Mulish (= Muli), Saira Condensed (trang Dich vu). */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Mulish:wght@400;700&family=Saira+Condensed:wght@600;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+@keyframes pbUp{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes pbIn{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes pbKb{from{transform:scale(1.12)}to{transform:scale(1)}}
+
+/* Anh hero phong cham khi mo trang */
+.pb-kb,.pbg-kb{animation:pbKb 9s ease-out both}
+/* Chu truot vao khi mo trang */
+.pb-in,.pbg-in{animation:pbIn 1.1s .2s ease-out both}
+.pb-in2,.pbg-in2{animation:pbIn 1.1s .5s ease-out both}
+/* Hien dan khi cuon toi (trinh duyet khong ho tro thi hien binh thuong) */
+@supports (animation-timeline:view()){
+  .pb-rv,.pbg-rv{animation:pbUp linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+}
+/* Phong nhe anh khi re chuot */
+.pb-zoom,.pbg-zoom{overflow:hidden}
+.pb-zoom img,.pbg-zoom img{transition:transform 1.2s ease}
+.pb-zoom:hover img,.pbg-zoom:hover img{transform:scale(1.06)}
+
+@media (prefers-reduced-motion:reduce){
+  .pb-kb,.pb-in,.pb-in2,.pb-rv,.pbg-kb,.pbg-in,.pbg-in2,.pbg-rv{animation:none !important}
+}
